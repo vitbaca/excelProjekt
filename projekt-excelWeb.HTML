@@ -82,6 +82,18 @@
     .tab-pane:not(#uvod) { background: #e9f6ee; border-color: #a9d3b9; }
     .btn-outline-success { background: #e6f5ec; }
     .video { background: #d9eee2; }
+
+    /* ===== Návod krok za krokem (text + obrázek) ===== */
+    .tutorial { counter-reset: krok; }
+    .krok { margin-bottom: 1.75rem; }
+    .krok-text { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: .6rem; font-size: 1.05rem; }
+    .krok-cislo { flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: 50%; background: var(--bs-primary); color: #fff; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+    .krok-text code { background: #d3ebdc; color: var(--zelena-tmava); padding: .1rem .4rem; border-radius: .4rem; }
+    .krok-obr { margin: 0 0 0 2.75rem; }
+    .krok-obr img { max-width: 100%; height: auto; border-radius: .8rem; border: 2px solid #a9d3b9; box-shadow: 0 6px 18px rgba(27, 122, 69, .15); cursor: zoom-in; }
+    .obr-placeholder { border: 2px dashed var(--zelena-stredni); background: #d9eee2; color: #4c6656; border-radius: .8rem; padding: 2rem 1rem; text-align: center; font-size: .9rem; }
+    .obr-placeholder strong { display: block; color: var(--bs-primary); font-size: 1rem; }
+    @media (max-width: 575px) { .krok-obr { margin-left: 0; } }
   </style>
 </head>
 
@@ -156,7 +168,6 @@
       </div>
 
       <h2 class="h3 mt-5">Vyberte si funkci</h2>
-      <p class="text-secondary">Funkci najdete také v menu vpravo nahoře.</p>
       <div class="row g-3">
         <div class="col-6 col-md-3"><a href="#xlookup" data-goto="#xlookup" class="btn btn-outline-success w-100 py-3 fw-semibold">XLOOKUP</a></div>
         <div class="col-6 col-md-3"><a href="#sumif-countif" data-goto="#sumif-countif" class="btn btn-outline-success w-100 py-3 fw-semibold">SUMIF a COUNTIF</a></div>
@@ -186,6 +197,39 @@
       <h2 class="h4 mt-4">Příklad</h2>
       <pre class="p-3 rounded"><code>=XLOOKUP(E4; A4:A18; C4:C18; "Nenalezeno")</code></pre>
 
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si tabulku s daty (například produkty a jejich ceny) a vedle ní buňku, do které budeme zadávat hledanou hodnotu.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/xlookup-1.png" alt="XLOOKUP – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Klikneme do buňky, kde chceme mít výsledek, a napíšeme <code>=XLOOKUP(</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/xlookup-2.png" alt="XLOOKUP – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Jako první argument klikneme na buňku s hledanou hodnotou (např. <code>E4</code>) a napíšeme středník.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/xlookup-3.png" alt="XLOOKUP – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Označíme sloupec, ve kterém se bude hledat (<code>C4:C18</code>), napíšeme středník a označíme sloupec s hodnotami, které chceme vrátit (<code>A4:A18</code>).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/xlookup-4.png" alt="XLOOKUP – krok 4" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">5</span><span>Zavřeme závorku a stiskneme Enter.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/xlookup-5.png" alt="XLOOKUP – krok 5" loading="lazy">
+          </figure>
+        </div>
+      </div>
       <h2 class="h4 mt-4">Video lekce</h2>
       <div class="ratio ratio-16x9">
         <div class="video d-flex flex-column align-items-center justify-content-center text-center">
@@ -194,7 +238,6 @@
         </div>
         <video width="640" height="360" controls>
           <source src="XLOOKUP.mp4" type="video/mp4">
-            Váš prohlížeč nepodporuje video tag.
         </video>
   
       </div>
@@ -223,6 +266,39 @@
       <pre class="p-3 rounded"><code>=SUMIF(Data!$B$3:$B$1429;$A4;Data!$C$3:$C$1429)
 =COUNTIF(Data!$B$3:$B$1429;$A4)</code></pre>
 
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si data (např. seznam prodejců a jejich tržeb) a vedle nich tabulku, kam vložíme součty a počty.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sumif-countif-1.png" alt="SUMIF-COUNTIF – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Do buňky pro součet napíšeme <code>=SUMIF(</code> a označíme oblast, ve které se hledá kritérium. Klávesou F4 oblast zamkneme (<code>$B$3:$B$1429</code>).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sumif-countif-2.png" alt="SUMIF-COUNTIF – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Napíšeme středník, klikneme na buňku s kritériem (např. <code>$A4</code>), znovu středník a označíme oblast, kterou chceme sčítat. Zavřeme závorku a stiskneme Enter.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sumif-countif-3.png" alt="SUMIF-COUNTIF – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Do vedlejší buňky napíšeme <code>=COUNTIF(</code>, označíme stejnou oblast a kritérium. Tím zjistíme, kolikrát se hodnota vyskytuje.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sumif-countif-4.png" alt="SUMIF-COUNTIF – krok 4" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">5</span><span>Vzorce označíme a tažením za pravý dolní roh je roztáhneme na všechny řádky.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sumif-countif-5.png" alt="SUMIF-COUNTIF – krok 5" loading="lazy">
+          </figure>
+        </div>
+      </div>
       <h2 class="h4 mt-4">Video lekce</h2>
       <div class="ratio ratio-16x9">
           <video width="640" height="360" controls>
@@ -253,6 +329,33 @@
       <h2 class="h4 mt-4">Příklad</h2>
       <pre class="p-3 rounded"><code>=LAMBDA(x; y; x+y)(1; 2)</code></pre>
 
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Na kartě <strong>Vzorce</strong> klikneme na <strong>Správce názvů</strong>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/lambda-1.png" alt="LAMBDA – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Klikneme na tlačítko <strong>Nový…</strong> a do pole Název napíšeme jméno své funkce (např. <code>SOUCET2</code>).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/lambda-2.png" alt="LAMBDA – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Do pole <strong>Odkazuje na</strong> napíšeme definici <code>=LAMBDA(x; y; x+y)</code> a potvrdíme tlačítkem OK.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/lambda-3.png" alt="LAMBDA – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>V libovolné buňce napíšeme <code>=SOUCET2(1; 2)</code> a stiskneme Enter. Naše vlastní funkce funguje jako každá jiná.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/lambda-4.png" alt="LAMBDA – krok 4" loading="lazy">
+          </figure>
+        </div>
+      </div>
       <h2 class="h4 mt-4">Video lekce</h2>
       <div class="ratio ratio-16x9">
         <video width="640" height="360" controls>
@@ -275,7 +378,7 @@
 
       <h2 class="h4 mt-4">O co se jedná</h2>
       <p>Makro je zaznamenaná nebo napsaná posloupnost kroků, kterou Excel dokáže kdykoli zopakovat jedním kliknutím. Makra se píší v jazyce VBA (Visual Basic for Applications).</p>
-      <p>Naučíte se makro nahrát, uložit sešit jako .xlsm, spustit tlačítkem a základy úprav kódu v editoru VBA.</p>
+      <p>Naučíte se makro nahrát, spustit tlačítkem a základy úprav kódu v editoru VBA.</p>
 
       <h2 class="h4 mt-4">Ukázka kódu</h2>
       <pre class="p-3 rounded"><code>Sub PrvniMakro()
@@ -285,6 +388,36 @@ End Sub</code></pre>
       <h2 class="h4 mt-4">Jak nahrát makro</h2>
       <pre class="p-3 rounded"><code>Karta Vývojář → Makra → Nahrát makro…</code></pre>
 
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Otevřeme si kartu <strong>Vývojář</strong> a v ní klikneme na <strong>Nahrát makro</strong>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/makro-1.png" alt="MAKRO – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Zadáme název makra (bez mezer), případně klávesovou zkratku, a potvrdíme OK. Makro se nám už nahrává.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/makro-2.png" alt="MAKRO – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Provedeme kroky, které chceme zautomatizovat (např. napíšeme text do buňky nebo něco zformátujeme).</span></p>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Na kartě Vývojář klikneme na <strong>Zastavit záznam</strong>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/makro-4.png" alt="MAKRO – krok 4" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">5</span><span>Makro spustíme přes <strong>Vývojář → Makra → Spustit</strong>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/makro-5.png" alt="MAKRO – krok 5" loading="lazy">
+          </figure>
+        </div>
+      </div>
       <h2 class="h4 mt-4">Video lekce - Nahrávání makra</h2>
       <div class="ratio ratio-16x9">
         <video width="640" height="360" controls>
@@ -323,6 +456,39 @@ End Sub</code></pre>
       <h2 class="h4 mt-4">Příklad</h2>
       <pre class="p-3 rounded"><code>=GROUPBY(A2:A151; D2:D151; SUM)</code></pre>
 
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si tabulku, kde je jeden sloupec s kategoriemi (např. A) a jeden s hodnotami (např. D).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/groupby-1.png" alt="GROUPBY – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Klikneme do prázdné buňky a napíšeme <code>=GROUPBY(</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/groupby-2.png" alt="GROUPBY – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Označíme sloupec s kategoriemi (<code>A2:A151</code>) a napíšeme středník.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/groupby-3.png" alt="GROUPBY – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Označíme sloupec s hodnotami (<code>D2:D151</code>), napíšeme středník a zadáme funkci <code>SUM</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/groupby-4.png" alt="GROUPBY – krok 4" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">5</span><span>Zavřeme závorku a stiskneme Enter. Souhrnná tabulka se sama „rozlije“ do okolních buněk.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/groupby-5.png" alt="GROUPBY – krok 5" loading="lazy">
+          </figure>
+        </div>
+      </div>
       <h2 class="h4 mt-4">Video lekce</h2>
       <div class="ratio ratio-16x9">
         <video width="640" height="360" controls>
@@ -357,6 +523,33 @@ End Sub</code></pre>
 =TEXTAFTER(A2; "@")
 =TEXTSPLIT(A2; " ")</code></pre>
 
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si sloupec s textem, který chceme rozdělit (např. e-mailové adresy ve sloupci A).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/text-1.png" alt="TEXT – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Do vedlejší buňky napíšeme <code>=TEXTBEFORE(A2; "@")</code> a stiskneme Enter. Dostaneme část před zavináčem.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/text-2.png" alt="TEXT – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Do další buňky napíšeme <code>=TEXTAFTER(A2; "@")</code>. Dostaneme část za zavináčem.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/text-3.png" alt="TEXT – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Pro rozdělení textu do více sloupců napíšeme <code>=TEXTSPLIT(A2; " ")</code>. Výsledek se rozlije do sousedních buněk.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/text-4.png" alt="TEXT – krok 4" loading="lazy">
+          </figure>
+        </div>
+      </div>
       <h2 class="h4 mt-4">Video lekce</h2>
       <div class="ratio ratio-16x9">
         <div class="video d-flex flex-column align-items-center justify-content-center text-center">
@@ -387,6 +580,33 @@ End Sub</code></pre>
       <h2 class="h4 mt-4">Příklad</h2>
       <pre class="p-3 rounded"><code>=FILTER(A2:D100; C2:C100&gt;1000; "Nic nenalezeno")</code></pre>
 
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si tabulku s daty (např. <code>A2:D100</code>).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/filter-1.png" alt="FILTER – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Klikneme do prázdné buňky, napíšeme <code>=FILTER(</code> a označíme celou tabulku.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/filter-2.png" alt="FILTER – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Napíšeme středník a zadáme podmínku, např. <code>C2:C100&gt;1000</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/filter-3.png" alt="FILTER – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Přidáme text pro případ, že nic nevyhovuje (<code>"Nic nenalezeno"</code>), zavřeme závorku a stiskneme Enter.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/filter-4.png" alt="FILTER – krok 4" loading="lazy">
+          </figure>
+        </div>
+      </div>
       <h2 class="h4 mt-4">Video lekce</h2>
       <div class="ratio ratio-16x9">
         <div class="video d-flex flex-column align-items-center justify-content-center text-center">
@@ -417,6 +637,27 @@ End Sub</code></pre>
       <h2 class="h4 mt-4">Příklad</h2>
       <pre class="p-3 rounded"><code>=SEQUENCE(10; 1; 1; 1)</code></pre>
 
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Klikneme do buňky, kde chceme řadu čísel začít, a napíšeme <code>=SEQUENCE(</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sequence-1.png" alt="SEQUENCE – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Zadáme počet řádků, sloupců, začátek a krok: <code>=SEQUENCE(10; 1; 1; 1)</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sequence-2.png" alt="SEQUENCE – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Stiskneme Enter. Čísla se sama „rozlijí“ pod vzorec. Zkusíme změnit krok nebo počet sloupců a sledujeme, co se stane.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sequence-3.png" alt="SEQUENCE – krok 3" loading="lazy">
+          </figure>
+        </div>
+      </div>
       <h2 class="h4 mt-4">Video lekce</h2>
       <div class="ratio ratio-16x9">
         <div class="video d-flex flex-column align-items-center justify-content-center text-center">
@@ -446,6 +687,27 @@ End Sub</code></pre>
       <h2 class="h4 mt-4">Příklad</h2>
       <pre class="p-3 rounded"><code>=UNIQUE(A2:A10)</code></pre>
 
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si seznam, ve kterém se hodnoty opakují (např. <code>A2:A10</code>).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/unique-1.png" alt="UNIQUE – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Do prázdné buňky napíšeme <code>=UNIQUE(A2:A10)</code> a stiskneme Enter.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/unique-2.png" alt="UNIQUE – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Výsledkem je seznam bez duplicit, který se rozlije do buněk pod vzorcem.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/unique-3.png" alt="UNIQUE – krok 3" loading="lazy">
+          </figure>
+        </div>
+      </div>
       <h2 class="h4 mt-4">Video lekce</h2>
       <div class="ratio ratio-16x9">
         <div class="video d-flex flex-column align-items-center justify-content-center text-center">
@@ -527,6 +789,18 @@ End Sub</code></pre>
   // 3) stín pod menu, když se stránka posune
   window.addEventListener('scroll', function () {
     document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // 4) návod: chybí-li obrázek, ukáže se zástupný rámeček s názvem souboru; klik na obrázek ho otevře ve velkém
+  document.querySelectorAll('.krok-obr img').forEach(function (img) {
+    function zastupce() {
+      var d = document.createElement('div');
+      d.className = 'obr-placeholder';
+      d.innerHTML = '<strong>Zde bude obrázek</strong>' + img.getAttribute('src');
+      img.replaceWith(d);
+    }
+    img.addEventListener('error', zastupce);
+    img.addEventListener('click', function () { window.open(img.src, '_blank'); });
   });
 </script>
 </body>
