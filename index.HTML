@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel e-learning</title>
+
+  <!-- Bootstrap 5 (CSS) – potřebuje připojení k internetu -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Písmo Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vlastní zelené barvy – tady si můžeš změnit celý vzhled -->
+  <style>
+    :root {
+      --bs-primary: #1b7a45;
+      --bs-primary-rgb: 27, 122, 69;
+      --zelena-tmava: #0f4d2e;
+      --zelena-stredni: #2e9e5e;
+      --zelena-svetla: #e3f4ea;
+    }
+    .navbar        { background: var(--bs-primary); }
+    .navbar .nav-link, .navbar-brand { color: #fff !important; font-weight: 600; }
+    .navbar .nav-link:hover { background: rgba(255,255,255,.18); border-radius: .5rem; }
+    .navbar .nav-link.active { background: rgba(255,255,255,.25); border-radius: .5rem; }
+    .dropdown-item.active, .dropdown-item:active { background: var(--bs-primary); }
+    .dropdown-item:hover { background: var(--zelena-svetla); }
+    .hero          { background: linear-gradient(135deg, var(--zelena-tmava), var(--zelena-stredni)); color: #fff; }
+    .karta         { background: #f3faf6; border-left: 5px solid var(--zelena-stredni) !important; }
+    .karta h3      { color: var(--bs-primary); }
+    h1, h2         { color: var(--bs-primary); }
+    pre            { background: #0f3322; color: #c9f2d9; border-left: 5px solid var(--zelena-stredni); }
+    .video         { border: 2px dashed var(--zelena-stredni); background: #f3faf6; border-radius: 1rem; color: #4c6656; }
+
+    /* ===== Hezčí vzhled ===== */
+    body { font-family: 'Poppins', system-ui, sans-serif; background: linear-gradient(180deg, #f3faf6 0, #ffffff 380px); color: #173324; }
+
+    /* navigace: jemný stín při posunu stránky */
+    .navbar { transition: box-shadow .3s; background: linear-gradient(90deg, var(--zelena-tmava), var(--bs-primary)); }
+    .navbar.scrolled { box-shadow: 0 6px 20px rgba(15, 77, 46, .35); }
+
+    /* úvodní banner s dekorativními kruhy */
+    .hero { position: relative; overflow: hidden; box-shadow: 0 18px 40px rgba(27, 122, 69, .3); }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.1); }
+    .hero::before { width: 320px; height: 320px; right: -80px; top: -120px; }
+    .hero::after  { width: 200px; height: 200px; right: 120px; bottom: -110px; }
+    .hero > * { position: relative; z-index: 1; }
+
+    /* karty se zvednou po najetí myší */
+    .karta { transition: transform .25s, box-shadow .25s; box-shadow: 0 4px 14px rgba(27, 122, 69, .08); }
+    .karta:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(27, 122, 69, .2); }
+    .karta .ikona { font-size: 2rem; display: block; margin-bottom: .4rem; }
+
+    /* tlačítka s funkcemi */
+    .btn-outline-success { border-width: 2px; border-radius: 1rem; transition: all .2s; background: #fff; }
+    .btn-outline-success:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(27, 122, 69, .25); }
+
+    /* nadpisy s podtržením */
+    main h1 { font-weight: 700; }
+    main h2.h4 { position: relative; padding-left: .9rem; }
+    main h2.h4::before { content: ""; position: absolute; left: 0; top: .15em; bottom: .15em; width: 5px; border-radius: 3px; background: var(--zelena-stredni); }
+
+    /* stránky funkcí: plynulé najetí a bílá karta */
+    .tab-pane.active { animation: najed .45s ease; }
+    @keyframes najed { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .tab-pane:not(#uvod) { background: #fff; border: 1px solid #d3e8da; border-radius: 1.25rem; padding: clamp(1.2rem, 4vw, 2.5rem); box-shadow: 0 10px 30px rgba(27, 122, 69, .08); }
+
+    /* ukázky kódu + tlačítko Kopírovat */
+    pre { position: relative; border-radius: .9rem !important; }
+    .copy-btn { position: absolute; top: .5rem; right: .5rem; font-size: .75rem; border: 0; border-radius: .5rem; padding: .2rem .7rem; background: rgba(255,255,255,.15); color: #c9f2d9; }
+    .copy-btn:hover { background: rgba(255,255,255,.3); }
+
+    /* video */
+    .video { transition: background .2s; }
+    .video:hover { background: var(--zelena-svetla); }
+  
+    /* ===== Zelené pozadí (méně bílé = šetrnější k očím) ===== */
+    body { background: linear-gradient(180deg, #bfe3cd 0, #cfe9da 100%) fixed; }
+    main h1, main h2 { color: var(--zelena-tmava); }
+    .text-secondary { color: #2f4d3b !important; }
+    .karta { background: #e6f5ec; }
+    .tab-pane:not(#uvod) { background: #e9f6ee; border-color: #a9d3b9; }
+    .btn-outline-success { background: #e6f5ec; }
+    .video { background: #d9eee2; }
+
+    /* ===== Návod krok za krokem (text + obrázek) ===== */
+    .tutorial { counter-reset: krok; }
+    .krok { margin-bottom: 1.75rem; }
+    .krok-text { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: .6rem; font-size: 1.05rem; }
+    .krok-cislo { flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: 50%; background: var(--bs-primary); color: #fff; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+    .krok-text code { background: #d3ebdc; color: var(--zelena-tmava); padding: .1rem .4rem; border-radius: .4rem; }
+    .krok-obr { margin: 0 0 0 2.75rem; }
+    .krok-obr img { max-width: 100%; height: auto; border-radius: .8rem; border: 2px solid #a9d3b9; box-shadow: 0 6px 18px rgba(27, 122, 69, .15); cursor: zoom-in; }
+    .obr-placeholder { border: 2px dashed var(--zelena-stredni); background: #d9eee2; color: #4c6656; border-radius: .8rem; padding: 2rem 1rem; text-align: center; font-size: .9rem; }
+    .obr-placeholder strong { display: block; color: var(--bs-primary); font-size: 1rem; }
+    @media (max-width: 575px) { .krok-obr { margin-left: 0; } }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= MENU ================= -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#uvod" data-goto="#uvod">
+      <span class="bg-white text-success rounded px-2 me-2">X</span>Excel e-learning
+    </a>
+    <button class="navbar-toggler bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="menu">
+      <ul class="navbar-nav" role="tablist">
+        <li class="nav-item">
+          <a class="nav-link active" href="#uvod" data-bs-toggle="tab" data-bs-target="#uvod" role="tab">Úvod</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Funkce</a>
+          <div class="dropdown-menu dropdown-menu-end shadow">
+            <a class="dropdown-item" href="#xlookup"        data-bs-toggle="tab" data-bs-target="#xlookup"        role="tab">XLOOKUP</a>
+            <a class="dropdown-item" href="#sumif-countif"  data-bs-toggle="tab" data-bs-target="#sumif-countif"  role="tab">SUMIF a COUNTIF</a>
+            <a class="dropdown-item" href="#lambda"         data-bs-toggle="tab" data-bs-target="#lambda"         role="tab">LAMBDA</a>
+            <a class="dropdown-item" href="#makro"          data-bs-toggle="tab" data-bs-target="#makro"          role="tab">MAKRO</a>
+            <a class="dropdown-item" href="#groupby"        data-bs-toggle="tab" data-bs-target="#groupby"        role="tab">GROUPBY</a>
+            <a class="dropdown-item" href="#text"           data-bs-toggle="tab" data-bs-target="#text"           role="tab">TEXTBEFORE, TEXTAFTER a TEXTSPLIT</a>
+            <a class="dropdown-item" href="#filter"         data-bs-toggle="tab" data-bs-target="#filter"         role="tab">FILTER</a>
+            <a class="dropdown-item" href="#sequence"       data-bs-toggle="tab" data-bs-target="#sequence"       role="tab">SEQUENCE</a>
+            <a class="dropdown-item" href="#unique"         data-bs-toggle="tab" data-bs-target="#unique"         role="tab">UNIQUE</a>
+            <!-- Další funkci přidáš zkopírováním jednoho řádku výše -->
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= OBSAH STRÁNEK ================= -->
+<main class="container py-4">
+  <div class="tab-content">
+
+    <!-- ========== ÚVODNÍ STRÁNKA ========== -->
+    <section class="tab-pane fade show active" id="uvod" role="tabpanel">
+      <div class="hero rounded-4 p-4 p-md-5 mb-4">
+        <span class="badge bg-light text-success mb-3">Výukový web</span>
+        <h1 class="display-5 fw-bold text-white">Naučte se Excel moderně a srozumitelně</h1>
+        <p class="fs-5 mb-0">Praktické video lekce o pokročilých funkcí Excelu – od vyhledávání a filtrování dat až po makra a vlastní funkce.</p>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="karta border rounded-3 p-3 h-100">
+            <span class="ikona">📚</span><h3 class="h5">Co zde najdete</h3>
+            <p class="mb-0 text-secondary">Devět tematických stránek, každá věnovaná jedné funkci nebo skupině funkcí. U každé je vysvětlení, syntaxe, příklad a video návod.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="karta border rounded-3 p-3 h-100">
+            <span class="ikona">💻</span><h3 class="h5">Co je e-learning</h3>
+            <p class="mb-0 text-secondary">Elektronické vzdělávání: učíte se online, kdykoli a kdekoli, vlastním tempem. Videa si můžete pouštět opakovaně a zkoušet si příklady přímo v Excelu.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="karta border rounded-3 p-3 h-100">
+            <span class="ikona">🎯</span><h3 class="h5">Co se snažíme</h3>
+            <p class="mb-0 text-secondary">Učit Excel jednoduše a prakticky. Chceme, aby vám funkce ušetřily čas a práce s daty vás bavila.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="h3 mt-5">Vyberte si funkci</h2>
+      <div class="row g-3">
+        <div class="col-6 col-md-3"><a href="#xlookup" data-goto="#xlookup" class="btn btn-outline-success w-100 py-3 fw-semibold">XLOOKUP</a></div>
+        <div class="col-6 col-md-3"><a href="#sumif-countif" data-goto="#sumif-countif" class="btn btn-outline-success w-100 py-3 fw-semibold">SUMIF a COUNTIF</a></div>
+        <div class="col-6 col-md-3"><a href="#lambda" data-goto="#lambda" class="btn btn-outline-success w-100 py-3 fw-semibold">LAMBDA</a></div>
+        <div class="col-6 col-md-3"><a href="#makro" data-goto="#makro" class="btn btn-outline-success w-100 py-3 fw-semibold">MAKRO</a></div>
+        <div class="col-6 col-md-3"><a href="#groupby" data-goto="#groupby" class="btn btn-outline-success w-100 py-3 fw-semibold">GROUPBY</a></div>
+        <div class="col-6 col-md-3"><a href="#text" data-goto="#text" class="btn btn-outline-success w-100 py-3 fw-semibold">TEXTBEFORE / AFTER / SPLIT</a></div>
+        <div class="col-6 col-md-3"><a href="#filter" data-goto="#filter" class="btn btn-outline-success w-100 py-3 fw-semibold">FILTER</a></div>
+        <div class="col-6 col-md-3"><a href="#sequence" data-goto="#sequence" class="btn btn-outline-success w-100 py-3 fw-semibold">SEQUENCE</a></div>
+        <div class="col-6 col-md-3"><a href="#unique" data-goto="#unique" class="btn btn-outline-success w-100 py-3 fw-semibold">UNIQUE</a></div>
+      </div>
+    </section>
+
+    <!-- ========== XLOOKUP ========== -->
+    <section class="tab-pane fade" id="xlookup" role="tabpanel">
+      <span class="badge bg-success">Funkce 1</span>
+      <h1 class="mt-2">XLOOKUP</h1>
+      <p class="lead text-secondary">Moderní vyhledávání hodnot</p>
+
+      <h2 class="h4 mt-4">O co se jedná</h2>
+      <p>XLOOKUP vyhledá hodnotu v jednom sloupci nebo řádku a vrátí odpovídající výsledek z jiného. Je nástupcem funkcí SVYHLEDAT a VVYHLEDAT – umí hledat i doleva, nevyžaduje číslo sloupce a zvládne ošetřit případ, kdy se nic nenajde.</p>
+      <p>Hodí se při párování dat: ceny k produktům, jména k ID zaměstnanců nebo údaje o zákaznících z jiné tabulky.</p>
+
+      <h2 class="h4 mt-4">Syntaxe</h2>
+      <pre class="p-3 rounded"><code>=XLOOKUP(hledaná_hodnota; hledané_pole; vrácené_pole; [pokud_nenalezeno])</code></pre>
+
+      <h2 class="h4 mt-4">Příklad</h2>
+      <pre class="p-3 rounded"><code>=XLOOKUP(E4; A4:A18; C4:C18; "Nenalezeno")</code></pre>
+
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si tabulku s daty (například produkty a jejich ceny) a vedle ní buňku, do které budeme zadávat hledanou hodnotu.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/xlookup-1.png" alt="XLOOKUP – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Klikneme do buňky, kde chceme mít výsledek, a napíšeme <code>=XLOOKUP(</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/xlookup-2.png" alt="XLOOKUP – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Jako první argument klikneme na buňku s hledanou hodnotou (např. <code>E4</code>) a napíšeme středník.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/xlookup-3.png" alt="XLOOKUP – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Označíme sloupec, ve kterém se bude hledat (<code>C4:C18</code>), napíšeme středník a označíme sloupec s hodnotami, které chceme vrátit (<code>A4:A18</code>).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/xlookup-4.png" alt="XLOOKUP – krok 4" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">5</span><span>Zavřeme závorku a stiskneme Enter.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/xlookup-5.png" alt="XLOOKUP – krok 5" loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <h2 class="h4 mt-4">Video lekce</h2>
+      <div class="ratio ratio-16x9">
+        <div class="video d-flex flex-column align-items-center justify-content-center text-center">
+          <strong class="fs-5 text-success">Zde bude vaše video</strong>
+          <span>XLOOKUP</span>
+        </div>
+        <video width="640" height="360" controls>
+          <source src="XLOOKUP.mp4" type="video/mp4">
+        </video>
+  
+      </div>
+          <!-- Tlačítka předchozí / další -->
+      <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
+        <a href="#uvod" data-goto="#uvod" class="btn btn-outline-success fw-semibold px-4">← Úvod</a>
+        <a href="#sumif-countif" data-goto="#sumif-countif" class="btn btn-success fw-semibold px-4">SUMIF a COUNTIF →</a>
+      </div>
+    </section>
+
+    <!-- ========== SUMIF A COUNTIF ========== -->
+    <section class="tab-pane fade" id="sumif-countif" role="tabpanel">
+      <span class="badge bg-success">Funkce 2</span>
+      <h1 class="mt-2">SUMIF a COUNTIF</h1>
+      <p class="lead text-secondary">Součet a počet podle podmínky</p>
+
+      <h2 class="h4 mt-4">O co se jedná</h2>
+      <p>SUMIF sečte pouze ty hodnoty, které splňují zadanou podmínku. COUNTIF spočítá, kolik buněk podmínku splňuje. Obě funkce patří mezi základ každého, kdo v Excelu pracuje s daty.</p>
+      <p>Použijete je například na součet tržeb jednoho prodejce nebo na počet objednávek nad určitou částku. Pro více podmínek existují varianty SUMIFS a COUNTIFS.</p>
+
+      <h2 class="h4 mt-4">Syntaxe</h2>
+      <pre class="p-3 rounded"><code>=SUMIF(oblast; kritérium; [součet_oblast])
+=COUNTIF(oblast; kritérium)</code></pre>
+
+      <h2 class="h4 mt-4">Příklad</h2>
+      <pre class="p-3 rounded"><code>=SUMIF(Data!$B$3:$B$1429;$A4;Data!$C$3:$C$1429)
+=COUNTIF(Data!$B$3:$B$1429;$A4)</code></pre>
+
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si data (např. seznam prodejců a jejich tržeb) a vedle nich tabulku, kam vložíme součty a počty.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sumif-countif-1.png" alt="SUMIF-COUNTIF – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Do buňky pro součet napíšeme <code>=SUMIF(</code> a označíme oblast, ve které se hledá kritérium. Klávesou F4 oblast zamkneme (<code>$B$3:$B$1429</code>).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sumif-countif-2.png" alt="SUMIF-COUNTIF – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Napíšeme středník, klikneme na buňku s kritériem (např. <code>$A4</code>), znovu středník a označíme oblast, kterou chceme sčítat. Zavřeme závorku a stiskneme Enter.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sumif-countif-3.png" alt="SUMIF-COUNTIF – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Do vedlejší buňky napíšeme <code>=COUNTIF(</code>, označíme stejnou oblast a kritérium. Tím zjistíme, kolikrát se hodnota vyskytuje.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sumif-countif-4.png" alt="SUMIF-COUNTIF – krok 4" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">5</span><span>Vzorce označíme a tažením za pravý dolní roh je roztáhneme na všechny řádky.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sumif-countif-5.png" alt="SUMIF-COUNTIF – krok 5" loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <h2 class="h4 mt-4">Video lekce</h2>
+      <div class="ratio ratio-16x9">
+          <video width="640" height="360" controls>
+            <source src="SUMIF a COUNTIF.mp4" type="video/mp4">
+              Váš prohlížeč nepodporuje video tag.
+          </video>
+      </div>
+          <!-- Tlačítka předchozí / další -->
+      <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
+        <a href="#xlookup" data-goto="#xlookup" class="btn btn-outline-success fw-semibold px-4">← XLOOKUP</a>
+        <a href="#lambda" data-goto="#lambda" class="btn btn-success fw-semibold px-4">LAMBDA →</a>
+      </div>
+    </section>
+
+    <!-- ========== LAMBDA ========== -->
+    <section class="tab-pane fade" id="lambda" role="tabpanel">
+      <span class="badge bg-success">Funkce 3</span>
+      <h1 class="mt-2">LAMBDA</h1>
+      <p class="lead text-secondary">Vlastní funkce bez programování</p>
+
+      <h2 class="h4 mt-4">O co se jedná</h2>
+      <p>LAMBDA umožňuje vytvořit vlastní funkci přímo ze vzorce. Jednou ji pojmenujete ve Správci názvů a pak ji používáte jako každou jinou funkci Excelu.</p>
+      <p>Skvěle se hodí pro složitější výpočty, které opakujete v mnoha místech sešitu – stačí změnit definici na jednom místě.</p>
+
+      <h2 class="h4 mt-4">Syntaxe</h2>
+      <pre class="p-3 rounded"><code>=LAMBDA(parametr1; [parametr2]; výpočet)</code></pre>
+
+      <h2 class="h4 mt-4">Příklad</h2>
+      <pre class="p-3 rounded"><code>=LAMBDA(x; y; x+y)(1; 2)</code></pre>
+
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Na kartě <strong>Vzorce</strong> klikneme na <strong>Správce názvů</strong>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/lambda-1.png" alt="LAMBDA – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Klikneme na tlačítko <strong>Nový…</strong> a do pole Název napíšeme jméno své funkce (např. <code>SOUCET2</code>).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/lambda-2.png" alt="LAMBDA – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Do pole <strong>Odkazuje na</strong> napíšeme definici <code>=LAMBDA(x; y; x+y)</code> a potvrdíme tlačítkem OK.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/lambda-3.png" alt="LAMBDA – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>V libovolné buňce napíšeme <code>=SOUCET2(1; 2)</code> a stiskneme Enter. Naše vlastní funkce funguje jako každá jiná.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/lambda-4.png" alt="LAMBDA – krok 4" loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <h2 class="h4 mt-4">Video lekce</h2>
+      <div class="ratio ratio-16x9">
+        <video width="640" height="360" controls>
+          <source src="LAMBDA.mp4" type="video/mp4">
+            Váš prohlížeč nepodporuje video tag.
+          </video>
+      </div>
+          <!-- Tlačítka předchozí / další -->
+      <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
+        <a href="#sumif-countif" data-goto="#sumif-countif" class="btn btn-outline-success fw-semibold px-4">← SUMIF a COUNTIF</a>
+        <a href="#makro" data-goto="#makro" class="btn btn-success fw-semibold px-4">MAKRO →</a>
+      </div>
+    </section>
+
+    <!-- ========== MAKRO ========== -->
+    <section class="tab-pane fade" id="makro" role="tabpanel">
+      <span class="badge bg-success">Funkce 4</span>
+      <h1 class="mt-2">MAKRO</h1>
+      <p class="lead text-secondary">Automatizace opakovaných činností</p>
+
+      <h2 class="h4 mt-4">O co se jedná</h2>
+      <p>Makro je zaznamenaná nebo napsaná posloupnost kroků, kterou Excel dokáže kdykoli zopakovat jedním kliknutím. Makra se píší v jazyce VBA (Visual Basic for Applications).</p>
+      <p>Naučíte se makro nahrát, spustit tlačítkem a základy úprav kódu v editoru VBA.</p>
+
+      <h2 class="h4 mt-4">Ukázka kódu</h2>
+      <pre class="p-3 rounded"><code>Sub PrvniMakro()
+    Range("A1").Value = "Ahoj!"
+End Sub</code></pre>
+
+      <h2 class="h4 mt-4">Jak nahrát makro</h2>
+      <pre class="p-3 rounded"><code>Karta Vývojář → Makra → Nahrát makro…</code></pre>
+
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Otevřeme si kartu <strong>Vývojář</strong> a v ní klikneme na <strong>Nahrát makro</strong>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/makro-1.png" alt="MAKRO – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Zadáme název makra (bez mezer), případně klávesovou zkratku, a potvrdíme OK. Makro se nám už nahrává.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/makro-2.png" alt="MAKRO – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Provedeme kroky, které chceme zautomatizovat (např. napíšeme text do buňky nebo něco zformátujeme).</span></p>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Na kartě Vývojář klikneme na <strong>Zastavit záznam</strong>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/makro-4.png" alt="MAKRO – krok 4" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">5</span><span>Makro spustíme přes <strong>Vývojář → Makra → Spustit</strong>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/makro-5.png" alt="MAKRO – krok 5" loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <h2 class="h4 mt-4">Video lekce - Nahrávání makra</h2>
+      <div class="ratio ratio-16x9">
+        <video width="640" height="360" controls>
+            <source src="MAKRO.mp4" type="video/mp4">
+            Váš prohlížeč nepodporuje video tag.
+        </video>
+      </div>
+
+      <h2 class="h4 mt-4">Video lekce</h2>
+      <div class="ratio ratio-16x9">
+        <video width="640" height="360" controls>
+            <source src="MAKRA2.mp4" type="video/mp4">
+            Váš prohlížeč nepodporuje video tag.
+        </video>
+      </div>
+          <!-- Tlačítka předchozí / další -->
+      <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
+        <a href="#lambda" data-goto="#lambda" class="btn btn-outline-success fw-semibold px-4">← LAMBDA</a>
+        <a href="#groupby" data-goto="#groupby" class="btn btn-success fw-semibold px-4">GROUPBY →</a>
+      </div>
+    </section>
+
+    <!-- ========== GROUPBY ========== -->
+    <section class="tab-pane fade" id="groupby" role="tabpanel">
+      <span class="badge bg-success">Funkce 5</span>
+      <h1 class="mt-2">GROUPBY</h1>
+      <p class="lead text-secondary">Souhrny podle kategorií bez kontingenční tabulky</p>
+
+      <h2 class="h4 mt-4">O co se jedná</h2>
+      <p>GROUPBY seskupí data podle zvoleného sloupce a spočítá souhrn – součet, průměr, počet a další – a to vše jediným vzorcem.</p>
+      <p>Je to rychlá a dynamická alternativa ke kontingenční tabulce: výsledek se sám aktualizuje, jakmile se změní zdrojová data.</p>
+
+      <h2 class="h4 mt-4">Syntaxe</h2>
+      <pre class="p-3 rounded"><code>=GROUPBY(řádková_pole; hodnoty; funkce)</code></pre>
+
+      <h2 class="h4 mt-4">Příklad</h2>
+      <pre class="p-3 rounded"><code>=GROUPBY(A2:A151; D2:D151; SUM)</code></pre>
+
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si tabulku, kde je jeden sloupec s kategoriemi (např. A) a jeden s hodnotami (např. D).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/groupby-1.png" alt="GROUPBY – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Klikneme do prázdné buňky a napíšeme <code>=GROUPBY(</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/groupby-2.png" alt="GROUPBY – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Označíme sloupec s kategoriemi (<code>A2:A151</code>) a napíšeme středník.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/groupby-3.png" alt="GROUPBY – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Označíme sloupec s hodnotami (<code>D2:D151</code>), napíšeme středník a zadáme funkci <code>SUM</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/groupby-4.png" alt="GROUPBY – krok 4" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">5</span><span>Zavřeme závorku a stiskneme Enter. Souhrnná tabulka se sama „rozlije“ do okolních buněk.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/groupby-5.png" alt="GROUPBY – krok 5" loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <h2 class="h4 mt-4">Video lekce</h2>
+      <div class="ratio ratio-16x9">
+        <video width="640" height="360" controls>
+          <source src="GROUPBY.mp4" type="video/mp4">
+            Váš prohlížeč nepodporuje video tag.
+        </video>
+      </div>
+          <!-- Tlačítka předchozí / další -->
+      <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
+        <a href="#makro" data-goto="#makro" class="btn btn-outline-success fw-semibold px-4">← MAKRO</a>
+        <a href="#text" data-goto="#text" class="btn btn-success fw-semibold px-4">TEXTBEFORE, TEXTAFTER a TEXTSPLIT →</a>
+      </div>
+    </section>
+
+    <!-- ========== TEXTBEFORE, TEXTAFTER, TEXTSPLIT ========== -->
+    <section class="tab-pane fade" id="text" role="tabpanel">
+      <span class="badge bg-success">Funkce 6</span>
+      <h1 class="mt-2">TEXTBEFORE, TEXTAFTER a TEXTSPLIT</h1>
+      <p class="lead text-secondary">Práce s textem a jeho rozdělování</p>
+
+      <h2 class="h4 mt-4">O co se jedná</h2>
+      <p>TEXTBEFORE vrátí část textu před zadaným oddělovačem, TEXTAFTER část za ním a TEXTSPLIT rozdělí text na více buněk najednou.</p>
+      <p>Nahradí složité kombinace funkcí ZLEVA, ZPRAVA, NAJÍT a DÉLKA. Ideální pro rozdělení jmen, e-mailových adres nebo adres do samostatných sloupců.</p>
+
+      <h2 class="h4 mt-4">Syntaxe</h2>
+      <pre class="p-3 rounded"><code>=TEXTBEFORE(text; oddělovač)
+=TEXTAFTER(text; oddělovač)
+=TEXTSPLIT(text; oddělovač_sloupců; [oddělovač_řádků])</code></pre>
+
+      <h2 class="h4 mt-4">Příklad</h2>
+      <pre class="p-3 rounded"><code>=TEXTBEFORE(A2; "@")
+=TEXTAFTER(A2; "@")
+=TEXTSPLIT(A2; " ")</code></pre>
+
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si sloupec s textem, který chceme rozdělit (např. e-mailové adresy ve sloupci A).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/text-1.png" alt="TEXT – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Do vedlejší buňky napíšeme <code>=TEXTBEFORE(A2; "@")</code> a stiskneme Enter. Dostaneme část před zavináčem.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/text-2.png" alt="TEXT – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Do další buňky napíšeme <code>=TEXTAFTER(A2; "@")</code>. Dostaneme část za zavináčem.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/text-3.png" alt="TEXT – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Pro rozdělení textu do více sloupců napíšeme <code>=TEXTSPLIT(A2; " ")</code>. Výsledek se rozlije do sousedních buněk.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/text-4.png" alt="TEXT – krok 4" loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <h2 class="h4 mt-4">Video lekce</h2>
+      <div class="ratio ratio-16x9">
+        <div class="video d-flex flex-column align-items-center justify-content-center text-center">
+          <strong class="fs-5 text-success">Zde bude vaše video</strong>
+          <span>TEXTBEFORE, TEXTAFTER a TEXTSPLIT</span>
+        </div>
+      </div>
+          <!-- Tlačítka předchozí / další -->
+      <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
+        <a href="#groupby" data-goto="#groupby" class="btn btn-outline-success fw-semibold px-4">← GROUPBY</a>
+        <a href="#filter" data-goto="#filter" class="btn btn-success fw-semibold px-4">FILTER →</a>
+      </div>
+    </section>
+
+    <!-- ========== FILTER ========== -->
+    <section class="tab-pane fade" id="filter" role="tabpanel">
+      <span class="badge bg-success">Funkce 7</span>
+      <h1 class="mt-2">FILTER</h1>
+      <p class="lead text-secondary">Dynamické filtrování dat vzorcem</p>
+
+      <h2 class="h4 mt-4">O co se jedná</h2>
+      <p>FILTER vrátí jen ty řádky, které splňují vaši podmínku. Výsledek se „rozlije“ do okolních buněk a automaticky se přepočítává.</p>
+      <p>Můžete kombinovat více podmínek (součin = A, součet = NEBO) a získat tak přehledné seznamy bez ručního filtrování.</p>
+
+      <h2 class="h4 mt-4">Syntaxe</h2>
+      <pre class="p-3 rounded"><code>=FILTER(pole; podmínka; [pokud_prázdné])</code></pre>
+
+      <h2 class="h4 mt-4">Příklad</h2>
+      <pre class="p-3 rounded"><code>=FILTER(A2:D100; C2:C100&gt;1000; "Nic nenalezeno")</code></pre>
+
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si tabulku s daty (např. <code>A2:D100</code>).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/filter-1.png" alt="FILTER – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Klikneme do prázdné buňky, napíšeme <code>=FILTER(</code> a označíme celou tabulku.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/filter-2.png" alt="FILTER – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Napíšeme středník a zadáme podmínku, např. <code>C2:C100&gt;1000</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/filter-3.png" alt="FILTER – krok 3" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Přidáme text pro případ, že nic nevyhovuje (<code>"Nic nenalezeno"</code>), zavřeme závorku a stiskneme Enter.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/filter-4.png" alt="FILTER – krok 4" loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <h2 class="h4 mt-4">Video lekce</h2>
+      <div class="ratio ratio-16x9">
+        <div class="video d-flex flex-column align-items-center justify-content-center text-center">
+          <strong class="fs-5 text-success">Zde bude vaše video</strong>
+          <span>FILTER</span>
+        </div>
+      </div>
+          <!-- Tlačítka předchozí / další -->
+      <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
+        <a href="#text" data-goto="#text" class="btn btn-outline-success fw-semibold px-4">← TEXTBEFORE, TEXTAFTER a TEXTSPLIT</a>
+        <a href="#sequence" data-goto="#sequence" class="btn btn-success fw-semibold px-4">SEQUENCE →</a>
+      </div>
+    </section>
+
+    <!-- ========== SEQUENCE ========== -->
+    <section class="tab-pane fade" id="sequence" role="tabpanel">
+      <span class="badge bg-success">Funkce 8</span>
+      <h1 class="mt-2">SEQUENCE</h1>
+      <p class="lead text-secondary">Generování řad čísel</p>
+
+      <h2 class="h4 mt-4">O co se jedná</h2>
+      <p>SEQUENCE vytvoří řadu nebo celou mřížku po sobě jdoucích čísel. Nemusíte nic přetahovat – stačí jeden vzorec.</p>
+      <p>Využijete ji pro číslování řádků, generování kalendářních dat nebo jako pomocný prvek ve složitějších vzorcích.</p>
+
+      <h2 class="h4 mt-4">Syntaxe</h2>
+      <pre class="p-3 rounded"><code>=SEQUENCE(řádky; [sloupce]; [začátek]; [krok])</code></pre>
+
+      <h2 class="h4 mt-4">Příklad</h2>
+      <pre class="p-3 rounded"><code>=SEQUENCE(10; 1; 1; 1)</code></pre>
+
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Klikneme do buňky, kde chceme řadu čísel začít, a napíšeme <code>=SEQUENCE(</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sequence-1.png" alt="SEQUENCE – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Zadáme počet řádků, sloupců, začátek a krok: <code>=SEQUENCE(10; 1; 1; 1)</code>.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sequence-2.png" alt="SEQUENCE – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Stiskneme Enter. Čísla se sama „rozlijí“ pod vzorec. Zkusíme změnit krok nebo počet sloupců a sledujeme, co se stane.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/sequence-3.png" alt="SEQUENCE – krok 3" loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <h2 class="h4 mt-4">Video lekce</h2>
+      <div class="ratio ratio-16x9">
+        <div class="video d-flex flex-column align-items-center justify-content-center text-center">
+          <strong class="fs-5 text-success">Zde bude vaše video</strong>
+          <span>SEQUENCE</span>
+        </div>
+      </div>
+          <!-- Tlačítka předchozí / další -->
+      <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
+        <a href="#filter" data-goto="#filter" class="btn btn-outline-success fw-semibold px-4">← FILTER</a>
+        <a href="#unique" data-goto="#unique" class="btn btn-success fw-semibold px-4">UNIQUE →</a>
+      </div>
+    </section>
+
+    <!-- ========== UNIQUE ========== -->
+    <section class="tab-pane fade" id="unique" role="tabpanel">
+      <span class="badge bg-success">Funkce 9</span>
+      <h1 class="mt-2">UNIQUE</h1>
+      <p class="lead text-secondary">Odstraňování duplicitních hodnot</p>
+
+      <h2 class="h4 mt-4">O co se jedná</h2>
+      <p>UNIQUE vytvoří seznam jedinečných hodnot z pole nebo tabulky. Umožňuje odstranit duplicitní záznamy bez nutnosti použití filtrů nebo dalších složitějších metod.</p>
+
+      <h2 class="h4 mt-4">Syntaxe</h2>
+      <pre class="p-3 rounded"><code>=UNIQUE(pole)</code></pre>
+
+      <h2 class="h4 mt-4">Příklad</h2>
+      <pre class="p-3 rounded"><code>=UNIQUE(A2:A10)</code></pre>
+
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si seznam, ve kterém se hodnoty opakují (např. <code>A2:A10</code>).</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/unique-1.png" alt="UNIQUE – krok 1" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Do prázdné buňky napíšeme <code>=UNIQUE(A2:A10)</code> a stiskneme Enter.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/unique-2.png" alt="UNIQUE – krok 2" loading="lazy">
+          </figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Výsledkem je seznam bez duplicit, který se rozlije do buněk pod vzorcem.</span></p>
+          <figure class="krok-obr">
+            <img src="obrazky/unique-3.png" alt="UNIQUE – krok 3" loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <h2 class="h4 mt-4">Video lekce</h2>
+      <div class="ratio ratio-16x9">
+        <div class="video d-flex flex-column align-items-center justify-content-center text-center">
+          <strong class="fs-5 text-success">Zde bude vaše video</strong>
+          <span>UNIQUE</span>
+        </div>
+      </div>
+          <!-- Tlačítka předchozí / další -->
+      <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
+        <a href="#filter" data-goto="#filter" class="btn btn-outline-success fw-semibold px-4">← FILTER</a>
+        <a href="#unique" data-goto="#unique" class="btn btn-success fw-semibold px-4">UNIQUE</a>
+      </div>
+    </section>
+
+    <!-- Novou funkci přidáš zkopírováním celého bloku <section> výše,
+         změníš id, texty a přidáš řádek do menu nahoře. -->
+
+  </div>
+</main>
+<!-- Bootstrap 5 (JS) – zajišťuje rozbalovací menu a přepínání stránek -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Malý vlastní skript: 3 drobná vylepšení -->
+<script>
+  // 0) odkazy mimo menu (logo, tlačítka na úvodu) přepnou stránku přes položku v menu
+  document.querySelectorAll('[data-goto]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var polozka = document.querySelector('#menu [data-bs-target="' + el.dataset.goto + '"]');
+      if (polozka) {
+        bootstrap.Tab.getOrCreateInstance(polozka).show();
+      }
+
+      // tlačítka na stránce zavřou i rozbalenou mobilní nabídku
+      var menu = document.querySelector('#menu');
+      if (menu.classList.contains('show')) {
+        bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      }
+
+      // zavře také rozevírací seznam „Funkce“, kdyby byl otevřený
+      var dropdownToggle = document.querySelector('#menu .dropdown-toggle');
+      var dropdown = bootstrap.Dropdown.getInstance(dropdownToggle);
+      if (dropdown) {
+        dropdown.hide();
+      }
+    });
+  });
+
+  // 1) po kliknutí na položku menu se mobilní nabídka automaticky zavře
+  document.querySelectorAll('#menu a.nav-link:not(.dropdown-toggle), #menu .dropdown-item').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var menu = document.querySelector('#menu');
+      if (menu.classList.contains('show')) {
+        bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      }
+    });
+  });
+
+  // po přepnutí stránky plynule odscrolluje nahoru
+  document.querySelectorAll('[data-bs-toggle="tab"]').forEach(function (el) {
+    el.addEventListener('shown.bs.tab', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // 2) tlačítko „Kopírovat“ u každé ukázky kódu
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = 'Kopírovat';
+    btn.onclick = function () {
+      navigator.clipboard.writeText(pre.querySelector('code').innerText);
+      btn.textContent = 'Zkopírováno ✓';
+      setTimeout(function () { btn.textContent = 'Kopírovat'; }, 1500);
+    };
+    pre.appendChild(btn);
+  });
+
+  // 3) stín pod menu, když se stránka posune
+  window.addEventListener('scroll', function () {
+    document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // 4) návod: chybí-li obrázek, ukáže se zástupný rámeček s názvem souboru; klik na obrázek ho otevře ve velkém
+  document.querySelectorAll('.krok-obr img').forEach(function (img) {
+    function zastupce() {
+      var d = document.createElement('div');
+      d.className = 'obr-placeholder';
+      d.innerHTML = '<strong>Zde bude obrázek</strong>' + img.getAttribute('src');
+      img.replaceWith(d);
+    }
+    img.addEventListener('error', zastupce);
+    img.addEventListener('click', function () { window.open(img.src, '_blank'); });
+  });
+</script>
+</body>
+</html>
