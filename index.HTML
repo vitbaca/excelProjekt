@@ -214,12 +214,12 @@
             <a class="dropdown-item" href="#xlookup"       data-goto="#xlookup">XLOOKUP</a>
             <a class="dropdown-item" href="#sumif-countif" data-goto="#sumif-countif">SUMIF a COUNTIF</a>
             <a class="dropdown-item" href="#lambda"        data-goto="#lambda">LAMBDA</a>
-            <a class="dropdown-item" href="#makro"         data-goto="#makro">MAKRO</a>
             <a class="dropdown-item" href="#groupby"       data-goto="#groupby">GROUPBY</a>
             <a class="dropdown-item" href="#text"          data-goto="#text">TEXTBEFORE, TEXTAFTER a TEXTSPLIT</a>
             <a class="dropdown-item" href="#filter"        data-goto="#filter">FILTER</a>
             <a class="dropdown-item" href="#sequence"      data-goto="#sequence">SEQUENCE</a>
             <a class="dropdown-item" href="#unique"        data-goto="#unique">UNIQUE</a>
+            <a class="dropdown-item" href="#makro"         data-goto="#makro">TVORBA MAKRA</a>
           </div>
         </li>
       </ul>
@@ -265,12 +265,12 @@
         <div class="col-6 col-md-3"><a href="#xlookup" data-goto="#xlookup" class="btn btn-outline-success w-100 py-3">XLOOKUP</a></div>
         <div class="col-6 col-md-3"><a href="#sumif-countif" data-goto="#sumif-countif" class="btn btn-outline-success w-100 py-3">SUMIF a COUNTIF</a></div>
         <div class="col-6 col-md-3"><a href="#lambda" data-goto="#lambda" class="btn btn-outline-success w-100 py-3">LAMBDA</a></div>
-        <div class="col-6 col-md-3"><a href="#makro" data-goto="#makro" class="btn btn-outline-success w-100 py-3">MAKRO</a></div>
         <div class="col-6 col-md-3"><a href="#groupby" data-goto="#groupby" class="btn btn-outline-success w-100 py-3">GROUPBY</a></div>
         <div class="col-6 col-md-3"><a href="#text" data-goto="#text" class="btn btn-outline-success w-100 py-3">TEXTBEFORE / AFTER / SPLIT</a></div>
         <div class="col-6 col-md-3"><a href="#filter" data-goto="#filter" class="btn btn-outline-success w-100 py-3">FILTER</a></div>
         <div class="col-6 col-md-3"><a href="#sequence" data-goto="#sequence" class="btn btn-outline-success w-100 py-3">SEQUENCE</a></div>
         <div class="col-6 col-md-3"><a href="#unique" data-goto="#unique" class="btn btn-outline-success w-100 py-3">UNIQUE</a></div>
+        <div class="col-6 col-md-3"><a href="#makro" data-goto="#makro" class="btn btn-outline-success w-100 py-3">TVORBA MAKRA</a></div>
       </div>
     </section>
 
@@ -421,72 +421,13 @@
       </div>
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
         <a href="#sumif-countif" data-goto="#sumif-countif" class="btn btn-outline-success px-4">← SUMIF a COUNTIF</a>
-        <a href="#makro" data-goto="#makro" class="btn btn-success fw-semibold px-4">MAKRO →</a>
-      </div>
-    </section>
-
-    <!-- ========== MAKRO ========== -->
-    <section class="tab-pane" id="makro">
-      <span class="badge bg-success">Funkce 4</span>
-      <h1 class="mt-2">MAKRO</h1>
-      <p class="lead text-secondary">Automatizace opakovaných činností</p>
-
-      <h2 class="h4 mt-4">O co se jedná</h2>
-      <p>Makro je zaznamenaná nebo napsaná posloupnost kroků, kterou Excel dokáže kdykoli zopakovat jedním kliknutím. Makra se píší v jazyce VBA (Visual Basic for Applications).</p>
-      <p>Naučíte se makro nahrát, spustit tlačítkem a základy úprav kódu v editoru VBA.</p>
-
-      <h2 class="h4 mt-4">Ukázka kódu</h2>
-      <pre><code>Sub PrvniMakro()
-    Range("A1").Value = "Ahoj!"
-End Sub</code></pre>
-
-      <h2 class="h4 mt-4">Jak nahrát makro</h2>
-      <pre><code>Karta Vývojář → Makra → Nahrát makro…</code></pre>
-
-      <h2 class="h4 mt-4">Návod krok za krokem</h2>
-      <div class="tutorial">
-        <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">1</span><span>Otevřeme si kartu <strong>Vývojář</strong> a v ní klikneme na <strong>Nahrát makro</strong>.</span></p>
-          <figure class="krok-obr"><img src="obrazky/makro-1.png" alt="MAKRO – krok 1" loading="lazy"></figure>
-        </div>
-        <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">2</span><span>Zadáme název makra (bez mezer), případně klávesovou zkratku, a potvrdíme OK. Makro se nám už nahrává.</span></p>
-          <figure class="krok-obr"><img src="obrazky/makro-2.png" alt="MAKRO – krok 2" loading="lazy"></figure>
-        </div>
-        <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">3</span><span>Provedeme kroky, které chceme zautomatizovat (např. napíšeme text do buňky nebo něco zformátujeme).</span></p>
-        </div>
-        <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">4</span><span>Na kartě Vývojář klikneme na <strong>Zastavit záznam</strong>.</span></p>
-          <figure class="krok-obr"><img src="obrazky/makro-4.png" alt="MAKRO – krok 4" loading="lazy"></figure>
-        </div>
-        <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">5</span><span>Makro spustíme přes <strong>Vývojář → Makra → Spustit</strong>.</span></p>
-          <figure class="krok-obr"><img src="obrazky/makro-5.png" alt="MAKRO – krok 5" loading="lazy"></figure>
-        </div>
-      </div>
-      <h2 class="h4 mt-4">Video lekce - Nahrávání makra</h2>
-      <div class="ratio">
-        <video controls>
-          <source src="MAKRO.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <h2 class="h4 mt-4">Video lekce</h2>
-      <div class="ratio">
-        <video controls>
-          <source src="MAKRA2.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
-        <a href="#lambda" data-goto="#lambda" class="btn btn-outline-success px-4">← LAMBDA</a>
         <a href="#groupby" data-goto="#groupby" class="btn btn-success fw-semibold px-4">GROUPBY →</a>
       </div>
     </section>
 
     <!-- ========== GROUPBY ========== -->
     <section class="tab-pane" id="groupby">
-      <span class="badge bg-success">Funkce 5</span>
+      <span class="badge bg-success">Funkce 4</span>
       <h1 class="mt-2">GROUPBY</h1>
       <p class="lead text-secondary">Souhrny podle kategorií bez kontingenční tabulky</p>
 
@@ -530,14 +471,14 @@ End Sub</code></pre>
         </video>
       </div>
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
-        <a href="#makro" data-goto="#makro" class="btn btn-outline-success px-4">← MAKRO</a>
+        <a href="#lambda" data-goto="#lambda" class="btn btn-outline-success px-4">← LAMBDA</a>
         <a href="#text" data-goto="#text" class="btn btn-success fw-semibold px-4">TEXTBEFORE, TEXTAFTER a TEXTSPLIT →</a>
       </div>
     </section>
 
     <!-- ========== TEXTBEFORE, TEXTAFTER, TEXTSPLIT ========== -->
     <section class="tab-pane" id="text">
-      <span class="badge bg-success">Funkce 6</span>
+      <span class="badge bg-success">Funkce 5</span>
       <h1 class="mt-2">TEXTBEFORE, TEXTAFTER a TEXTSPLIT</h1>
       <p class="lead text-secondary">Práce s textem a jeho rozdělování</p>
 
@@ -588,7 +529,7 @@ End Sub</code></pre>
 
     <!-- ========== FILTER ========== -->
     <section class="tab-pane" id="filter">
-      <span class="badge bg-success">Funkce 7</span>
+      <span class="badge bg-success">Funkce 6</span>
       <h1 class="mt-2">FILTER</h1>
       <p class="lead text-secondary">Dynamické filtrování dat vzorcem</p>
 
@@ -635,7 +576,7 @@ End Sub</code></pre>
 
     <!-- ========== SEQUENCE ========== -->
     <section class="tab-pane" id="sequence">
-      <span class="badge bg-success">Funkce 8</span>
+      <span class="badge bg-success">Funkce 7</span>
       <h1 class="mt-2">SEQUENCE</h1>
       <p class="lead text-secondary">Generování řad čísel</p>
 
@@ -679,7 +620,7 @@ End Sub</code></pre>
 
     <!-- ========== UNIQUE ========== -->
     <section class="tab-pane" id="unique">
-      <span class="badge bg-success">Funkce 9</span>
+      <span class="badge bg-success">Funkce 8</span>
       <h1 class="mt-2">UNIQUE</h1>
       <p class="lead text-secondary">Odstraňování duplicitních hodnot</p>
 
@@ -716,6 +657,70 @@ End Sub</code></pre>
       </div>
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
         <a href="#sequence" data-goto="#sequence" class="btn btn-outline-success px-4">← SEQUENCE</a>
+        <a href="#makro" data-goto="#makro" class="btn btn-success fw-semibold px-4">TVORBA MAKRA →</a>
+      </div>
+    </section>
+
+    <!-- ========== MAKRO ========== -->
+    <section class="tab-pane" id="makro">
+      <span class="badge bg-success">Funkce 9</span>
+      <h1 class="mt-2">Makro</h1>
+      <p class="lead text-secondary">Automatizace opakovaných činností</p>
+
+      <h2 class="h4 mt-4">O co se jedná</h2>
+      <p>Makro je zaznamenaná nebo napsaná posloupnost kroků, kterou Excel dokáže kdykoli zopakovat jedním kliknutím. Makra se píší v jazyce VBA (Visual Basic for Applications).</p>
+      <p>Naučíte se makro nahrát, spustit tlačítkem a základy úprav kódu v editoru VBA.</p>
+
+      <h2 class="h4 mt-4">Ukázka kódu</h2>
+      <pre><code>Sub PrvniMakro()
+    Range("A1").Value = "Ahoj!"
+End Sub</code></pre>
+
+      <h2 class="h4 mt-4">Jak nahrát makro</h2>
+      <pre><code>Karta Vývojář → Makra → Nahrát makro…</code></pre>
+
+      <h2 class="h4 mt-4">Návod krok za krokem</h2>
+      <div class="tutorial">
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Otevřeme si kartu <strong>Vývojář</strong> a v ní klikneme na <strong>Nahrát makro</strong>.</span></p>
+          <figure class="krok-obr"><img src="obrazky/makro-1.png" alt="MAKRO – krok 1" loading="lazy"></figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Zadáme název makra (bez mezer), případně klávesovou zkratku, a potvrdíme OK. Makro se nám už nahrává.</span></p>
+          <figure class="krok-obr"><img src="obrazky/makro-2.png" alt="MAKRO – krok 2" loading="lazy"></figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Provedeme kroky, které chceme zautomatizovat (např. zkopírujeme tabulku, dáme ji na nový list a do buňky A2 napíšeme "týdenní soupis sepsal: Mechanik Dobroš").</span></p>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Na kartě Vývojář klikneme na <strong>Zastavit záznam</strong>.</span></p>
+          <figure class="krok-obr"><img src="obrazky/makro-4.png" alt="MAKRO – krok 4" loading="lazy"></figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">5</span><span>Makro spustíme přes <strong>Vývojář → Makra → Spustit</strong>.</span></p>
+          <figure class="krok-obr"><img src="obrazky/makro-5.png" alt="MAKRO – krok 5" loading="lazy"></figure>
+        </div>
+        <div class="krok">
+          <p class="krok-text"><span class="krok-cislo">6</span><span>Vidíme, že se otevřel nový list a objevil se text</span></p>
+          <figure class="krok-obr"><img src="obrazky/makro-6.png" alt="MAKRO – krok 6" loading="lazy"></figure>
+        </div>
+
+      </div>
+      <h2 class="h4 mt-4">Video lekce - Nahrávání makra</h2>
+      <div class="ratio">
+        <video controls>
+          <source src="MAKRO.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <h2 class="h4 mt-4">Video lekce</h2>
+      <div class="ratio">
+        <video controls>
+          <source src="MAKRA2.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
+        <a href="#unique" data-goto="#unique" class="btn btn-outline-success px-4">← UNIQUE</a>
         <a href="#uvod" data-goto="#uvod" class="btn btn-success fw-semibold px-4">Zpět na úvod</a>
       </div>
     </section>
