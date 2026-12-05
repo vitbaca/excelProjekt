@@ -188,6 +188,24 @@
     .obr-placeholder { border: 2px dashed var(--zelena-stredni); background: #d9eee2; color: #4c6656; border-radius: .8rem; padding: 2rem 1rem; text-align: center; font-size: .9rem; }
     .obr-placeholder strong { display: block; color: var(--bs-primary); font-size: 1rem; }
     @media (max-width: 575px) { .krok-obr { margin-left: 0; } }
+
+    /* ===== PRAKTICKÝ ÚKOL ===== */
+    .prakt { background: #fff; border: 1px solid #cfe3d6; border-radius: 1rem; padding: 1.1rem 1.4rem 1.3rem; margin-bottom: 1rem; }
+    .pr-seznam { padding-left: 1.3rem; margin: 1rem 0; }
+    .pr-seznam li { margin-bottom: 1rem; }
+    .pr-seznam label { display: block; font-weight: 500; margin-bottom: .35rem; }
+    .pr-radek { display: flex; align-items: center; gap: .6rem; }
+    .pr-radek input { flex: 1; max-width: 22rem; padding: .45rem .7rem; border: 1px solid #b9d3c3; border-radius: .5rem; font: inherit; }
+    .pr-radek input:focus { outline: 2px solid #198754; outline-offset: 0; border-color: #198754; }
+    .pr-znak { font-weight: 700; font-size: 1.2rem; min-width: 1.2rem; }
+    .pr-znak.ok { color: #198754; }
+    .pr-znak.bad { color: #dc3545; }
+    .pr-tip { margin: .35rem 0 0; font-size: .9rem; color: #7a5a00; }
+    .pr-tip:empty { display: none; }
+    .pr-vysledek { margin: .9rem 0 0; font-weight: 600; }
+    .pr-vysledek:empty { display: none; }
+    .pr-vysledek.ok { color: #146c43; }
+    .pr-vysledek.info { color: #5c4710; }
   </style>
 </head>
 
@@ -321,7 +339,10 @@
       </div>
 
       <h2 class="h4 mt-4">Excel ke stažení</h2>
-      <p><a class="btn btn-success fw-semibold px-4" href="excel soubory/XLOOKUP.xlsx" download>⬇ Stáhnout XLOOKUP.xlsx</a></p>
+      <p><a class="btn btn-success fw-semibold px-4" href="XLOOKUP.xlsx" download>⬇ Stáhnout XLOOKUP.xlsx</a></p>
+      <h2 class="h4 mt-4">Praktický úkol</h2>
+      <div class="prakt" data-prakt="xlookup"></div>
+
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
         <a href="#uvod" data-goto="#uvod" class="btn btn-outline-success px-4">← Úvod</a>
         <a href="#sumif-countif" data-goto="#sumif-countif" class="btn btn-success fw-semibold px-4">SUMIF a COUNTIF →</a>
@@ -378,6 +399,9 @@
 
       <h2 class="h4 mt-4">Excel ke stažení</h2>
       <p><a class="btn btn-success fw-semibold px-4" href="SUMIF-COUNTIF.xlsx" download>⬇ Stáhnout SUMIF-COUNTIF.xlsx</a></p>
+      <h2 class="h4 mt-4">Praktický úkol</h2>
+      <div class="prakt" data-prakt="sumif-countif"></div>
+
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
         <a href="#xlookup" data-goto="#xlookup" class="btn btn-outline-success px-4">← XLOOKUP</a>
         <a href="#lambda" data-goto="#lambda" class="btn btn-success fw-semibold px-4">LAMBDA →</a>
@@ -425,6 +449,9 @@
           <source src="LAMBDA.mp4" type="video/mp4">
         </video>
       </div>
+      <h2 class="h4 mt-4">Praktický úkol</h2>
+      <div class="prakt" data-prakt="lambda"></div>
+
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
         <a href="#sumif-countif" data-goto="#sumif-countif" class="btn btn-outline-success px-4">← SUMIF a COUNTIF</a>
         <a href="#groupby" data-goto="#groupby" class="btn btn-success fw-semibold px-4">GROUPBY →</a>
@@ -479,6 +506,9 @@
 
       <h2 class="h4 mt-4">Excel ke stažení</h2>
       <p><a class="btn btn-success fw-semibold px-4" href="GROUPBY.xlsx" download>⬇ Stáhnout GROUPBY.xlsx</a></p>
+      <h2 class="h4 mt-4">Praktický úkol</h2>
+      <div class="prakt" data-prakt="groupby"></div>
+
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
         <a href="#lambda" data-goto="#lambda" class="btn btn-outline-success px-4">← LAMBDA</a>
         <a href="#text" data-goto="#text" class="btn btn-success fw-semibold px-4">TEXTBEFORE, TEXTAFTER a TEXTSPLIT →</a>
@@ -530,6 +560,9 @@
           <source src="TEXT.mp4.mp4" type="video/mp4">
         </video>
       </div>
+      <h2 class="h4 mt-4">Praktický úkol</h2>
+      <div class="prakt" data-prakt="text"></div>
+
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
         <a href="#groupby" data-goto="#groupby" class="btn btn-outline-success px-4">← GROUPBY</a>
         <a href="#filter" data-goto="#filter" class="btn btn-success fw-semibold px-4">FILTER →</a>
@@ -577,6 +610,9 @@
           <source src="FILTER.mp4.mp4" type="video/mp4">
         </video>
       </div>
+      <h2 class="h4 mt-4">Praktický úkol</h2>
+      <div class="prakt" data-prakt="filter"></div>
+
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
         <a href="#text" data-goto="#text" class="btn btn-outline-success px-4">← TEXTBEFORE, TEXTAFTER a TEXTSPLIT</a>
         <a href="#sequence" data-goto="#sequence" class="btn btn-success fw-semibold px-4">SEQUENCE →</a>
@@ -621,6 +657,9 @@
           <span>SEQUENCE</span>
         </div>
       </div>
+      <h2 class="h4 mt-4">Praktický úkol</h2>
+      <div class="prakt" data-prakt="sequence"></div>
+
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
         <a href="#filter" data-goto="#filter" class="btn btn-outline-success px-4">← FILTER</a>
         <a href="#unique" data-goto="#unique" class="btn btn-success fw-semibold px-4">UNIQUE →</a>
@@ -663,6 +702,9 @@
           <source src="UNIQUE.mp4" type="video/mp4">
         </video>
       </div>
+      <h2 class="h4 mt-4">Praktický úkol</h2>
+      <div class="prakt" data-prakt="unique"></div>
+
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
         <a href="#sequence" data-goto="#sequence" class="btn btn-outline-success px-4">← SEQUENCE</a>
         <a href="#makro" data-goto="#makro" class="btn btn-success fw-semibold px-4">TVORBA MAKRA →</a>
@@ -730,6 +772,9 @@ End Sub</code></pre>
 
       <h2 class="h4 mt-4">Excel ke stažení</h2>
       <p><a class="btn btn-success fw-semibold px-4" href="MAKRA.xlsx" download>⬇ Stáhnout MAKRA.xlsx</a></p>
+      <h2 class="h4 mt-4">Praktický úkol</h2>
+      <div class="prakt" data-prakt="makro"></div>
+
       <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 pt-3 border-top">
         <a href="#unique" data-goto="#unique" class="btn btn-outline-success px-4">← UNIQUE</a>
         <a href="#uvod" data-goto="#uvod" class="btn btn-success fw-semibold px-4">Zpět na úvod</a>
@@ -827,6 +872,50 @@ End Sub</code></pre>
     });
     img.addEventListener('click', () => window.open(img.src, '_blank'));
   });
+  // 9) Praktický úkol: cvičný Excel + kontrola výsledků
+  (function () {
+    const PRAKT = {"xlookup": {"soubor": "XLOOKUP-uloha.xlsx", "q": [{"q": "Jaké jméno má zaměstnanec s ID E107?", "a": [3438645928], "tip": "Hledáš ID ve sloupci A a vracíš sloupec B."}, {"q": "Které ID má zaměstnanec s platem 58 000? (hledaný sloupec je vpravo od sloupce s výsledkem)", "a": [1310951651], "tip": "Hledej v platech (sloupec D) a vrať ID (sloupec A). XLOOKUP umí i doleva."}, {"q": "Jaký plat má Ondřej Pokorný?", "a": [3797195587], "tip": "Hledej jméno ve sloupci B a vrať plat ze sloupce D."}, {"q": "Vyhledej ID E999 a nastav čtvrtý argument tak, aby se místo chyby zobrazil text Neexistuje. Jaký text vzorec vrátil?", "a": [1318422835], "tip": "Čtvrtý argument XLOOKUP je text pro případ, že se nic nenajde."}]}, "sumif-countif": {"soubor": "SUMIF-COUNTIF-uloha.xlsx", "q": [{"q": "Jaký je součet částek všech objednávek z Brna?", "a": [2372741972], "tip": "SUMIF(oblast s městy; \"Brno\"; oblast s částkami)."}, {"q": "Kolik objednávek má částku vyšší než 2 000 Kč?", "a": [1024243015], "tip": "COUNTIF(oblast s částkami; \">2000\")."}, {"q": "Kolik objednávek je z Olomouce?", "a": [822911587], "tip": "COUNTIF(oblast s městy; \"Olomouc\")."}, {"q": "Jaký je součet částek objednávek z Prahy?", "a": [2525774399], "tip": "Stejný postup jako u Brna, jen s kritériem \"Praha\"."}]}, "lambda": {"soubor": "LAMBDA-uloha.xlsx", "q": [{"q": "Ve Správci názvů vytvoř funkci SDPH pomocí LAMBDA, která k ceně přičte 21 % DPH (cena*1,21). Jaká je cena s DPH u monitoru?", "a": [3632418766], "tip": "Vzorec ve Správci názvů: =LAMBDA(cena; cena*1,21). Potom v buňce =SDPH(B3)."}, {"q": "Jaká je cena s DPH u notebooku?", "a": [2541912452], "tip": "Zavolej svou funkci SDPH s cenou notebooku."}, {"q": "Jaká je celková cena s DPH všech produktů dohromady?", "a": [3456830519], "tip": "Funkci SDPH můžeš zavolat na celý sloupec: =SUM(SDPH(B2:B9))."}]}, "groupby": {"soubor": "GROUPBY-uloha.xlsx", "q": [{"q": "Jaký je součet tržeb regionu Morava?", "a": [731423408], "tip": "=GROUPBY(A2:A13; C2:C13; SUM) a najdi řádek Morava."}, {"q": "Jaká je průměrná tržba v regionu Čechy?", "a": [4246856861], "tip": "Stejný vzorec, ale třetí argument je AVERAGE."}, {"q": "Který region má nejnižší součet tržeb?", "a": [4034226124], "tip": "Podívej se na výsledek GROUPBY se součty a vyber nejmenší hodnotu."}, {"q": "Kolik prodejců je v regionu Slezsko? (použij GROUPBY s funkcí COUNTA nebo COUNT)", "a": [822911587], "tip": "Hodnoty jsou ve sloupci C, třetí argument je COUNT."}]}, "text": {"soubor": "TEXT-uloha.xlsx", "q": [{"q": "Jaké je uživatelské jméno (část před @) z e-mailu Evy Procházkové?", "a": [3614494283], "tip": "TEXTBEFORE(buňka; \"@\")."}, {"q": "Jaká je doména (část za @) z e-mailu Jana Krále?", "a": [2580736435], "tip": "TEXTAFTER(buňka; \"@\")."}, {"q": "Rozděl sloupec B pomocí TEXTSPLIT s oddělovačem \", \" na příjmení, jméno a město. Jaké město je u Martina Veselého?", "a": [1884569568], "tip": "=TEXTSPLIT(B9; \", \") a město je ve třetí buňce výsledku."}, {"q": "Jaké příjmení má kontakt s e-mailem petr.dvorak@seznam.cz? (Vezmi ho ze sloupce B pomocí TEXTBEFORE.)", "a": [603476234], "tip": "TEXTBEFORE(B3; \", \") vrátí část před první čárkou."}]}, "filter": {"soubor": "FILTER-uloha.xlsx", "q": [{"q": "Kolik zaměstnanců z oddělení IT má plat nad 50 000?", "a": [906799682], "tip": "=ROWS(FILTER(A2:D13; (B2:B13=\"IT\")*(C2:C13>50000))). Podmínky spojuješ násobením."}, {"q": "Jaký je součet platů zaměstnanců z pobočky Brno?", "a": [2028747221], "tip": "=SUM(FILTER(C2:C13; D2:D13=\"Brno\"))."}, {"q": "Kolik zaměstnanců pracuje v Praze v oddělení Obchod?", "a": [923577301], "tip": "Spoj dvě podmínky násobením a spočítej řádky pomocí ROWS."}, {"q": "Vyfiltruj oddělení Ředitelství a nastav třetí argument na text Nikdo. Co vzorec vrátil?", "a": [2962100920], "tip": "Třetí argument FILTER se zobrazí, když žádný řádek nevyhovuje."}]}, "sequence": {"soubor": "SEQUENCE-uloha.xlsx", "q": [{"q": "Vytvoř vzorcem čísla 100, 105, 110 a tak dál, celkem 7 hodnot pod sebou. Jaké je poslední číslo?", "a": [2033888439], "tip": "=SEQUENCE(7; 1; 100; 5)."}, {"q": "Vytvoř mřížku =SEQUENCE(4; 5). Jaké číslo je ve třetím řádku a druhém sloupci?", "a": [501951850], "tip": "Mřížka se plní po řádcích, 1 až 5 v prvním řádku, 6 až 10 v druhém atd."}, {"q": "Jaký je součet čísel z =SEQUENCE(10; 1; 1; 2)?", "a": [1731450012], "tip": "=SUM(SEQUENCE(10; 1; 1; 2))."}, {"q": "Kolik buněk zabere výsledek =SEQUENCE(6; 3)?", "a": [334175660], "tip": "Počet řádků krát počet sloupců."}]}, "unique": {"soubor": "UNIQUE-uloha.xlsx", "q": [{"q": "Kolik různých zákazníků je v seznamu návštěv?", "a": [1024243015], "tip": "=ROWS(UNIQUE(A2:A16))."}, {"q": "Kolik různých měst je v seznamu?", "a": [822911587], "tip": "=ROWS(UNIQUE(B2:B16))."}, {"q": "Který zákazník je v seznamu UNIQUE na 5. místě?", "a": [4272119581], "tip": "=UNIQUE(A2:A16) a podívej se na pátý řádek výsledku."}, {"q": "Které město je v seznamu UNIQUE ve sloupci B na 3. místě?", "a": [2556130623], "tip": "=UNIQUE(B2:B16) a třetí řádek výsledku."}]}, "makro": {"soubor": "MAKRA-uloha.xlsx", "q": [{"q": "Jakou příponu musí mít sešit, ve kterém chceš makro uložit?", "a": [104803473, 285406141], "tip": "Sešit s podporou maker."}, {"q": "Nahraj makro, které seřadí tabulku podle Tržby sestupně a do buňky E1 zapíše text Hotovo. Spusť ho. Jaké jméno je teď v buňce A2?", "a": [3384424191], "tip": "Karta Vývojář → Nahrát makro, pak Data → Seřadit podle sloupce C od největší po nejmenší, napsat Hotovo do E1 a Zastavit záznam."}, {"q": "Jaká tržba je po seřazení v poslední buňce tabulky (C9)?", "a": [201234636], "tip": "Po seřazení sestupně je dole nejmenší hodnota."}]}};
+    const norm = s => {
+      const t = String(s).trim().toLowerCase().replace(/[\s\u00a0]+/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const n = t.replace(/ /g, '').replace(',', '.');
+      return /^-?\d+(\.\d+)?$/.test(n) ? String(Math.round(parseFloat(n) * 100) / 100) : t;
+    };
+    const hsh = s => { let x = 2166136261; for (const b of new TextEncoder().encode(norm(s))) { x ^= b; x = Math.imul(x, 16777619) >>> 0; } return x >>> 0; };
+    const e = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    document.querySelectorAll('.prakt').forEach(box => {
+      const T = PRAKT[box.dataset.prakt];
+      if (!T) return;
+      box.innerHTML =
+        '<p>Tady si ověříš, že funkci opravdu umíš použít. Stáhni si cvičný sešit s jinou tabulkou, vyřeš úkoly v Excelu a výsledky zapiš sem.</p>' +
+        '<p><a class="btn btn-success fw-semibold px-4" href="' + T.soubor + '" download>⬇ Stáhnout cvičný sešit</a></p>' +
+        '<ol class="pr-seznam">' + T.q.map((q, i) =>
+          '<li><label for="pr-' + box.dataset.prakt + i + '">' + e(q.q) + '</label>' +
+          '<div class="pr-radek"><input type="text" id="pr-' + box.dataset.prakt + i + '" autocomplete="off" spellcheck="false" placeholder="Tvoje odpověď"><span class="pr-znak"></span></div>' +
+          '<p class="pr-tip"></p></li>').join('') + '</ol>' +
+        '<button type="button" class="btn btn-outline-success px-4 pr-kontrola">Zkontrolovat odpovědi</button>' +
+        '<p class="pr-vysledek" aria-live="polite"></p>';
+      const items = box.querySelectorAll('li'), vys = box.querySelector('.pr-vysledek');
+      function zkontroluj() {
+        let ok = 0, prazdne = 0;
+        items.forEach((li, i) => {
+          const v = li.querySelector('input').value, z = li.querySelector('.pr-znak'), tip = li.querySelector('.pr-tip');
+          if (!v.trim()) { prazdne++; z.textContent = ''; z.className = 'pr-znak'; tip.textContent = ''; return; }
+          const spravne = T.q[i].a.includes(hsh(v));
+          if (spravne) ok++;
+          z.textContent = spravne ? '✓' : '✗';
+          z.className = 'pr-znak ' + (spravne ? 'ok' : 'bad');
+          tip.textContent = spravne ? '' : 'Tip: ' + T.q[i].tip;
+        });
+        vys.className = 'pr-vysledek ' + (ok === items.length ? 'ok' : 'info');
+        vys.textContent = ok === items.length ? 'Výborně, všechno sedí. Funkci umíš použít! 🎉'
+          : prazdne ? 'Správně ' + ok + ' z ' + items.length + '. Doplň zbývající odpovědi.'
+          : 'Správně ' + ok + ' z ' + items.length + '. U odpovědí s ✗ si přečti tip a zkus to znovu.';
+      }
+      box.querySelector('.pr-kontrola').onclick = zkontroluj;
+      box.querySelectorAll('input').forEach(inp => inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); zkontroluj(); } }));
+    });
+  })();
 </script>
 </body>
 </html>
