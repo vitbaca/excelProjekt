@@ -535,15 +535,15 @@
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
         <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si sloupec s textem, který chceme rozdělit e-mailové adresy ve sloupci A.</span></p>
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si sloupec s textem, který chceme rozdělit jména a příjmení ve sloupci A.</span></p>
           <figure class="krok-obr"><img src="obrazky/text-1.png" alt="TEXT – krok 1" loading="lazy"></figure>
         </div>
         <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">2</span><span>Do vedlejší buňky napíšeme <code>=TEXTBEFORE(A2; "@")</code> a stiskneme Enter. Dostaneme část před zavináčem.</span></p>
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Do vedlejší buňky napíšeme <code>=TEXTBEFORE(A2; " ")</code> a stiskneme Enter. Dostaneme část před mezerou.</span></p>
           <figure class="krok-obr"><img src="obrazky/text-2.png" alt="TEXT – krok 2" loading="lazy"></figure>
         </div>
         <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">3</span><span>Do další buňky napíšeme <code>=TEXTAFTER(A2; "@")</code>. Dostaneme část za zavináčem.</span></p>
+          <p class="krok-text"><span class="krok-cislo">3</span><span>Do další buňky napíšeme <code>=TEXTAFTER(A2; " ")</code>. Dostaneme část za mezerou.</span></p>
           <figure class="krok-obr"><img src="obrazky/text-3.png" alt="TEXT – krok 3" loading="lazy"></figure>
         </div>
         <div class="krok">
@@ -649,7 +649,7 @@
           <figure class="krok-obr"><img src="obrazky/sequence-1.png" alt="SEQUENCE – krok 1" loading="lazy"></figure>
         </div>
         <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">2</span><span>Zadáme počet řádků, sloupců, začátek a krok: <code>=SEQUENCE(10; 1; 1; 1)</code>.</span></p>
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Zadáme počet řádků, sloupců, začátek a krok: <code>=SEQUENCE(5; 10; 1000; 5)</code>.</span></p>
           <figure class="krok-obr"><img src="obrazky/sequence-2.png" alt="SEQUENCE – krok 2" loading="lazy"></figure>
         </div>
         <div class="krok">
@@ -693,11 +693,11 @@
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
         <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si seznam, ve kterém se hodnoty opakují <code>A2:A10</code>.</span></p>
+          <p class="krok-text"><span class="krok-cislo">1</span><span>Připravíme si seznam, ve kterém se hodnoty opakují <code>A2:D41</code>.</span></p>
           <figure class="krok-obr"><img src="obrazky/unique-1.png" alt="UNIQUE – krok 1" loading="lazy"></figure>
         </div>
         <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">2</span><span>Do prázdné buňky napíšeme <code>=UNIQUE(A2:A10)</code> a stiskneme Enter.</span></p>
+          <p class="krok-text"><span class="krok-cislo">2</span><span>Do prázdné buňky napíšeme <code>=UNIQUE(A2:D41)</code> a stiskneme Enter.</span></p>
           <figure class="krok-obr"><img src="obrazky/unique-2.png" alt="UNIQUE – krok 2" loading="lazy"></figure>
         </div>
         <div class="krok">
