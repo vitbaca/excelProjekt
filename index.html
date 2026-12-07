@@ -528,9 +528,9 @@
 =TEXTSPLIT(text; oddělovač_sloupců; [oddělovač_řádků])</code></pre>
 
       <h2 class="h4 mt-4">Příklad</h2>
-      <pre><code>=TEXTBEFORE(A2; "@")
-=TEXTAFTER(A2; "@")
-=TEXTSPLIT(A2; " ")</code></pre>
+      <pre><code>=TEXTBEFORE(A2; " ")
+=TEXTAFTER(A2; " ")
+=TEXTSPLIT(A2; ",")</code></pre>
 
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
@@ -547,7 +547,7 @@
           <figure class="krok-obr"><img src="obrazky/text-3.png" alt="TEXT – krok 3" loading="lazy"></figure>
         </div>
         <div class="krok">
-          <p class="krok-text"><span class="krok-cislo">4</span><span>Pro rozdělení textu do více sloupců napíšeme <code>=TEXTSPLIT(A2; " ")</code>. Výsledek se rozlije do sousedních buněk.</span></p>
+          <p class="krok-text"><span class="krok-cislo">4</span><span>Pro rozdělení textu do více sloupců napíšeme <code>=TEXTSPLIT(A2; ",")</code>. Výsledek se rozlije do sousedních buněk.</span></p>
           <figure class="krok-obr"><img src="obrazky/text-4.png" alt="TEXT – krok 4" loading="lazy"></figure>
         </div>
       </div>
@@ -688,7 +688,7 @@
       <pre><code>=UNIQUE(pole)</code></pre>
 
       <h2 class="h4 mt-4">Příklad</h2>
-      <pre><code>=UNIQUE(A2:A10)</code></pre>
+      <pre><code>=UNIQUE(A2:D41)</code></pre>
 
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
