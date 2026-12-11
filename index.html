@@ -288,7 +288,7 @@
       <p>Hodí se při párování dat: ceny k produktům, jména k ID zaměstnanců nebo údaje o zákaznících z jiné tabulky.</p>
 
       <h2 class="h4 mt-4">Syntaxe</h2>
-      <code>=XLOOKUP(hledaná_hodnota; hledané_pole; vrácené_pole; [pokud_nenalezeno])</code>
+      <pre><code>=XLOOKUP(hledaná_hodnota; hledané_pole; vrácené_pole; [pokud_nenalezeno])</code></pre>
 
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
@@ -345,8 +345,8 @@
       <p>Použijete je například na součet tržeb jednoho prodejce nebo na počet objednávek nad určitou částku. Pro více podmínek existují varianty SUMIFS a COUNTIFS.</p>
 
       <h2 class="h4 mt-4">Syntaxe</h2>
-      <code>=SUMIF(oblast; kritérium; [součet_oblast])
-=COUNTIF(oblast; kritérium)</code>
+      <pre><code>=SUMIF(oblast; kritérium; [součet_oblast])
+=COUNTIF(oblast; kritérium)</code></pre>
 
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
@@ -403,7 +403,7 @@
       <p>Skvěle se hodí pro složitější výpočty, které opakujete v mnoha místech sešitu – stačí změnit definici na jednom místě.</p>
 
       <h2 class="h4 mt-4">Syntaxe</h2>
-      <code>=LAMBDA(parametr1; [parametr2]; výpočet)</code>
+      <pre><code>=LAMBDA(parametr1; [parametr2]; výpočet)</code></pre>
 
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
@@ -453,7 +453,7 @@
       <p>Je to rychlá a dynamická alternativa ke kontingenční tabulce: výsledek se sám aktualizuje, jakmile se změní zdrojová data.</p>
 
       <h2 class="h4 mt-4">Syntaxe</h2>
-      <code>=GROUPBY(řádková_pole; hodnoty; funkce)</code>
+      <pre><code>=GROUPBY(řádková_pole; hodnoty; funkce)</code></pre>
 
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
@@ -510,9 +510,9 @@
       <p>Nahradí složité kombinace funkcí ZLEVA, ZPRAVA, NAJÍT a DÉLKA. Ideální pro rozdělení jmen, e-mailových adres nebo adres do samostatných sloupců.</p>
 
       <h2 class="h4 mt-4">Syntaxe</h2>
-      <code>=TEXTBEFORE(text; oddělovač)
+      <pre><code>=TEXTBEFORE(text; oddělovač)
 =TEXTAFTER(text; oddělovač)
-=TEXTSPLIT(text; oddělovač_sloupců; [oddělovač_řádků])</code>
+=TEXTSPLIT(text; oddělovač_sloupců; [oddělovač_řádků])</code></pre>
 
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
@@ -564,7 +564,7 @@
       <p>Můžete kombinovat více podmínek (součin = A, součet = NEBO) a získat tak přehledné seznamy bez ručního filtrování.</p>
 
       <h2 class="h4 mt-4">Syntaxe</h2>
-      <code>=FILTER(pole; podmínka; [pokud_prázdné])</code>
+      <pre><code>=FILTER(pole; podmínka; [pokud_prázdné])</code></pre>
 
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
@@ -616,7 +616,7 @@
       <p>Využijete ji pro číslování řádků, generování kalendářních dat nebo jako pomocný prvek ve složitějších vzorcích.</p>
 
       <h2 class="h4 mt-4">Syntaxe</h2>
-      <code>=SEQUENCE(řádky; [sloupce]; [začátek]; [krok])</code>
+      <pre><code>=SEQUENCE(řádky; [sloupce]; [začátek]; [krok])</code></pre>
 
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
@@ -661,7 +661,7 @@
       <p>UNIQUE vytvoří seznam jedinečných hodnot z pole nebo tabulky. Umožňuje odstranit duplicitní záznamy bez nutnosti použití filtrů nebo dalších složitějších metod.</p>
 
       <h2 class="h4 mt-4">Syntaxe</h2>
-      <code>=UNIQUE(pole)</code>
+      <pre><code>=UNIQUE(pole)</code></pre>
 
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
@@ -709,7 +709,7 @@
       <p>Naučíte se makro nahrát, spustit tlačítkem a základy úprav kódu v editoru VBA.</p>
 
       <h2 class="h4 mt-4">Jak nahrát makro</h2>
-      <code>Karta Vývojář → Makra → Nahrát makro…</code>
+      <pre><code>Karta Vývojář → Makra → Nahrát makro…</code></pre>
 
       <h2 class="h4 mt-4">Návod krok za krokem</h2>
       <div class="tutorial">
@@ -828,6 +828,7 @@
       menuCollapse.classList.toggle('show');
     });
   }
+
 
   // 6) Stín pod horní lištou při scrollování
   window.addEventListener('scroll', () => {
